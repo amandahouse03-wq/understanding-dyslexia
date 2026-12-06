@@ -247,6 +247,7 @@ ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;max-wi
     <button class="tile" type="button" data-jump="4" style="--c:var(--c-math);--ci:var(--ink)"><span class="k">Period 6 · Dyscalculia</span><span class="t">Math quiz</span><span class="d">Numbers whose digits trade places while you look.</span><span class="motif m-math" aria-hidden="true"><i>75</i><i>57</i></span></button>
   </div>
   <p class="muted" id="backLink"><a href="../index.html" target="_top">Back to Understanding Dyslexia</a></p>
+  <p class="muted" id="copyright"><small>&copy; 2026 Amanda House and Jocelyn House. All rights reserved.</small></p>
 </section>
 
 <section class="screen" id="between" hidden>
@@ -1012,6 +1013,6 @@ $('#rerunSup').onclick = () => backToIntro(true, false);
 $('#rerunOther').onclick = () => backToIntro(false, false);
 })();
 </script>
-<script>if (window.self !== window.top) document.getElementById("backLink").hidden = true;</script>
+<script>if (window.self !== window.top) { document.getElementById("backLink").hidden = true; document.getElementById("copyright").hidden = true; }</script>
 </body>
 </html>

@@ -54,8 +54,9 @@ sim_head, sim_body = split((ROOT / 'src/simulation.html').read_text(encoding='ut
 # a way back to the home page, shown only when the simulation is opened on its own (not inside the home page's frame)
 marker = '\n</section>\n\n<section class="screen" id="between"'
 assert sim_body.count(marker) == 1
-sim_body = sim_body.replace(marker, '\n  <p class="muted" id="backLink"><a href="../index.html" target="_top">Back to Understanding Dyslexia</a></p>' + marker)
-sim_body += '\n<script>if (window.self !== window.top) document.getElementById("backLink").hidden = true;</script>'
+sim_body = sim_body.replace(marker, '\n  <p class="muted" id="backLink"><a href="../index.html" target="_top">Back to Understanding Dyslexia</a></p>\n  <p class="muted" id="copyright"><small>&copy; 2026 Amanda House and Jocelyn House. All rights reserved.</small></p>' + marker)
+# inside the home page's frame, the home page's own footer already shows the link home and the copyright line
+sim_body += '\n<script>if (window.self !== window.top) { document.getElementById("backLink").hidden = true; document.getElementById("copyright").hidden = true; }</script>'
 (ROOT / 'site/simulation').mkdir(exist_ok=True)
 (ROOT / 'site/simulation/index.html').write_text(page(sim_head, sim_body, 'The Simulation | Understanding Dyslexia', 'An interactive simulation of a school day with dyslexia, dysgraphia and dyscalculia: a reading quiz, a lecture, a written response and a math quiz.', 'simulation/'), encoding='utf-8')
 print('built site/index.html and site/simulation/index.html')
